@@ -1,5 +1,6 @@
-const version="1f6b8f6a8c5e18feece9";
-const files=["./assets/index-BoPL8rtQ.js","./assets/main-DTabphYR.css","./assets/main-Du0vBOVC.js","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./lang/ar.json","./lang/da.json","./lang/de.json","./lang/en.json","./lang/es.json","./lang/fi.json","./lang/fr.json","./lang/it.json","./lang/nl.json","./lang/pt-PT.json","./lang/sv.json","./manifest.webmanifest","./prompts/RecipExpert-5.1.10.txt","./prompts/RecipExpert-5.1.11-Compact.txt","./prompts/RecipExpert-5.1.11-DK.txt"];
+const release="0.25.3";
+const version="39165104496c8fe6272c";
+const files=["./assets/index-cjlAkmZM.js","./assets/main-Cl0nfuYa.js","./assets/main-DG4I5v1j.css","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./lang/ar.json","./lang/da.json","./lang/de.json","./lang/en.json","./lang/es.json","./lang/fi.json","./lang/fr.json","./lang/it.json","./lang/nl.json","./lang/pt-PT.json","./lang/sv.json","./manifest.webmanifest","./prompts/RecipExpert-5.1.10.txt","./prompts/RecipExpert-5.1.11-Compact.txt","./prompts/RecipExpert-5.1.11-DK.txt"];
 const prefix="recipexpert:"+self.registration.scope+":"
 const name=prefix+version
 const urls=files.map(file=>new URL(file,self.registration.scope).href)
@@ -24,4 +25,9 @@ self.addEventListener("fetch",event=>{
     const cache=await caches.open(name)
     return await cache.match(key)||fetch(request)
   })())
+})
+
+self.addEventListener("message",event=>{
+  if(event.data==="VERSION")event.ports[0]?.postMessage(release)
+  if(event.data==="ACTIVATE")event.waitUntil(self.skipWaiting())
 })
